@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="İlaç Takip">
-    <link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
-    <link rel="apple-touch-icon" href="icon-192.png?v=3">
+    <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <style>
         :root {
             --bg-color: #0d1117;
@@ -385,7 +385,7 @@
             }
         ];
 
-        let state = JSON.parse(localStorage.getItem('ilac_state_v3')) || {};
+        let state = JSON.parse(localStorage.getItem('ilac_state')) || {};
 
         function renderList(filteredMedicines = medicines) {
             const listEl = document.getElementById('medicine-list');
@@ -438,7 +438,7 @@
 
         function toggleDose(key) {
             state[key] = !state[key];
-            localStorage.setItem('ilac_state_v3', JSON.stringify(state));
+            localStorage.setItem('ilac_state', JSON.stringify(state));
             renderList(getFilteredMedicines());
         }
 
@@ -476,7 +476,7 @@
         function resetAll() {
             if(confirm('Tüm günün işaretlerini sıfırlamak istiyor musunuz?')) {
                 state = {};
-                localStorage.removeItem('ilac_state_v3');
+                localStorage.removeItem('ilac_state');
                 renderList();
             }
         }

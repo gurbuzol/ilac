@@ -1,10 +1,10 @@
-const CACHE_NAME = 'ilac-takip-v3';
+const CACHE_NAME = 'ilac-takip';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png?v=3',
-  './icon-512.png?v=3'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
